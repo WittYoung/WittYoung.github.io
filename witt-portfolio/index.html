@@ -109,8 +109,7 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
 /* .prose = two-column text section (heading on the left, paragraphs on the right).
    .gal = image gallery grid. .wide makes an image span the full width */
 .ptitle{font-weight:700;font-size:clamp(2.5rem,5.5vw,4rem)}.lede{margin-top:1rem;font-size:1.125rem;max-width:52ch}
-.phero{height:clamp(240px,45vw,560px);background:var(--stone)}
-.prose{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,4vw,4rem)}.prose h2{font-weight:600;font-size:clamp(1.75rem,3vw,2.25rem)}
+.phero{max-width:var(--max);margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) var(--g) 0;text-align:center}.phero img{display:inline-block;max-width:100%;height:auto;max-height:80vh;border-radius:var(--r)}.prose{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,4vw,4rem)}.prose h2{font-weight:600;font-size:clamp(1.75rem,3vw,2.25rem)}
 .pb{max-width:66ch}.pb p+p{margin-top:1.1rem}
 @media(max-width:760px){.prose{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2rem)}.gal .wide{grid-column:1/-1}
@@ -185,7 +184,7 @@ footer{background:var(--nav);color:var(--navt);padding:clamp(2.5rem,5vw,3.5rem) 
 <!-- ======== ABOUT PAGE (picture left, text right) ======== -->
 <div data-page="about" hidden>
  <section class="band sage full" style="display:flex;align-items:center"><div class="wrap ab" style="width:100%">
-  <div class="im"><div class="ph" style="--t:#E3E0D6">Portrait of Witt</div></div>
+  <div class="im"><img src="images/IMG_1704.PNG" alt="Portrait of Witt Young" style="width:100%;height:100%;object-fit:cover"></div>
   <div><h1 class="pt">About me</h1><p>Some of my most creative moments happen far away from a computer screen. Whether I'm picking a line to ski, figuring out the next hold on a climb, or exploring an unfamiliar city, I've always loved finding new ways to interact with the world. </p><p>When I was a kid, one of the biggest ways I expressed my creativity was through parkour. It's literally about moving through space creatively, and I loved it. My cousin and I would spend entire days running around our neighborhood, jumping over things, sliding under obstacles, and creating combinations of flips and balancing acts. It was a way to turn our everyday surroundings into something entirely new. Since then, my passions and creativity have continued to grow and evolve. That same curiosity led me to study theater in high school, pursue art and travel during my gap year, and challenge myself through outdoor sports like skiing and climbing.</p><p>I continue to explore that creativity as a senior studying Creative Technology & Design at the University of Colorado Boulder. My time in CTD has exposed me to a wide range of creative disciplines, helping me discover my interests and refine my skills as a designer. I've developed a particular interest in graphic and product design, especially visual identity and branding, as well as editorial and layout design across posters, books, magazines, and album artwork. Beyond the final product, I enjoy the creative process itself, collaborating with others, experimenting with ideas, and finding thoughtful solutions to problems. Through my education and projects, I've developed a strong foundation in visual communication and extensive experience with Adobe Creative Cloud programs like Photoshop, Illustrator, and InDesign. Ultimately, I want to create work that is not only visually compelling but also functional, meaningful, and beneficial to the people who interact with it.
 </p> <p style="margin-top:1.1rem"><a class="tl" href="#contact">Get in touch</a></p></div>
  </div></section>
@@ -225,10 +224,49 @@ var HERO=[{"src": "images/hero.jpg", "alt": "Witt, hand-drawn blobby lettering i
 // PROJECT DATA: edit the titles and text here. Every project page is
 // built from this list. 'tone' is the placeholder color until you add images.
 var TONES=["#CFD5CC","#D3D6CF","#C9D0C6"];
-var P=[1,2,3].map(function(n,i){return{id:"project-"+n,title:"Project "+n,tone:TONES[i],
- lede:"One sentence that says what this project is.",
- over:["Describe the project in a few sentences: the problem, your role, and the result. Refer to the project by name in italics, like <em>Project "+n+"</em>, when it appears in running text.","Add a second paragraph for context such as the audience, the tools you used, or the constraints you worked within."],
- proc:["Walk through how you got from idea to final result: research, sketches, iterations, and what you changed along the way."]}});
+var P=[
+ {
+  id:"project-1", title:"Puebla 2028 Redesign", tone:"#CFD5CC",
+  desc:"Olympic branding concept for Puebla, Mexico.",
+  lede:"A visual identity system for the 2028 Olympics in Puebla, Mexico.",
+  preview:"images/project-1-preview.png",
+  hero:"images/project-1-hero.png",
+  sections:[
+   {type:"text", heading:"Overview", paragraphs:[
+     "In spring 2026, I worked with Arden Villanueva and Lexie Christopher to redesign the visual identity for a hypothetical 2028 Summer Olympics in Puebla, Mexico. This was a month-long final project for our Visual Identity and Branding class at CU Boulder's ATLAS Institute. We researched the city's cultural traditions and developed a branding system for both physical and digital applications. I focused on the color palette, repeating patterns, posters, and merchandise, while collaborating with my teammates on the overall identity.",
+     "Second paragraph. Put a project name in italics like <em>Project Name</em>."
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-1.jpg", caption:"Caption for this image.", wide:true},
+     {src:"images/project-1-2.jpg", caption:"Caption for this image."},
+     {src:"images/project-1-3.jpg", caption:"Caption for this image."}
+   ]},
+   {type:"text", heading:"Process", paragraphs:["Paragraph about your process."]}
+  ]
+ },
+ {
+  id:"project-2", title:"<em>Wish</em> - Concept Book", tone:"#D3D6CF",
+  desc:"A visual exploration of the word wish through experimental graphic design.",
+  lede:"One sentence about project 2.",
+  preview:"images/project-2-preview.png",
+  hero:"images/project-2-hero.png",
+  sections:[
+   {type:"text", heading:"Overview", paragraphs:["Text for project 2."]},
+   {type:"images", items:[{src:"images/project-2-1.jpg", caption:"Caption.", wide:true}]}
+  ]
+ },
+ {
+  id:"project-3", title:"Mountain-Inspired Chess Set", tone:"#C9D0C6",
+  desc:"A laser-cut wooden chess set with a drawer and pieces inspired by mountains.",
+  lede:"One sentence about project 3.",
+  preview:"images/project-3-preview.png",
+  hero:"images/project-3-hero.png",
+  sections:[
+   {type:"text", heading:"Overview", paragraphs:["Text for project 3."]},
+   {type:"images", items:[{src:"images/project-3-1.jpg", caption:"Caption.", wide:true}]}
+  ]
+ }
+];
 // Makes a gray placeholder tile. Replace calls to ph(...) with <img src="your-image.jpg"> once you have real images
 function ph(t,l){return '<div class="ph" style="--t:'+t+'">'+l+'</div>'}
 // Shortcuts: $(selector) finds one element, $$(selector) finds all matching elements
@@ -236,19 +274,21 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){retur
 
 // PROJECT CARDS: builds the clickable preview cards (image + title) on the home and Projects pages
 $$("[data-cards]").forEach(function(g){var cap=g.dataset.cards==="cap";
- g.innerHTML=P.map(function(p){return '<a class="card" href="#'+p.id+'"><div class="cm">'+ph(p.tone,p.title+" preview")+'</div><h3 class="ct"><span>'+p.title+'</span></h3>'+(cap?'<p class="cap">Short description goes here.</p>':'')+'</a>'}).join("")});
+ g.innerHTML=P.map(function(p){return '<a class="card" href="#'+p.id+'"><div class="cm">'+'<img src="images/'+p.id+'-Preview.png" alt="'+p.title+' preview" style="width:100%;height:100%;object-fit:cover">'+'</div><h3 class="ct"><span>'+p.title+'</span></h3>'+(cap?'<p class="cap">'+p.desc+'</p>':'')+'</a>'}).join("")});
 
 // PROJECT PAGE TEMPLATE: builds a full project page (title, hero image, text, galleries, next-project link) for the project you open
 function proj(i){var p=P[i],n=P[(i+1)%P.length];
- function fig(k,w,c){return '<figure'+(w?' class="wide"':'')+'><div class="im">'+ph(TONES[(i+k)%3],p.title+", image "+k)+'</div><figcaption>'+c+'</figcaption></figure>'}
- $("#project").innerHTML='<section class="band stone"><div class="wrap"><h1 class="ptitle">'+p.title+'</h1><p class="lede">'+p.lede+'</p></div></section>'
- +'<div class="phero">'+ph(p.tone,p.title+" hero image")+'</div>'
- +'<section class="band light"><div class="wrap prose"><h2>Overview</h2><div class="pb">'+p.over.map(function(t){return'<p>'+t+'</p>'}).join("")+'</div></div></section>'
- +'<section class="band stone"><div class="wrap gal">'+fig(1,1,"Caption for the first image.")+fig(2,0,"Caption for the second image.")+fig(3,0,"Caption for the third image.")+'</div></section>'
- +'<section class="band light"><div class="wrap prose"><h2>Process</h2><div class="pb">'+p.proc.map(function(t){return'<p>'+t+'</p>'}).join("")+'</div></div></section>'
- +'<section class="band stone"><div class="wrap gal">'+fig(4,1,"Caption for the final image.")+'</div></section>'
- +'<nav class="band light" aria-label="Project navigation"><div class="pn"><a class="tl" href="#projects">All projects</a><a class="next" href="#'+n.id+'"><small>Next project</small><span class="nt">'+n.title+'</span></a></div></nav>'}
-
+ var html='<section class="band stone"><div class="wrap"><h1 class="ptitle">'+p.title+'</h1><p class="lede">'+p.lede+'</p></div></section>'
+  +'<div class="phero"><img src="'+p.hero+'" alt="'+p.title+' hero image"></div>';
+ p.sections.forEach(function(s){
+  if(s.type==="text"){
+   html+='<section class="band light"><div class="wrap prose"><h2>'+s.heading+'</h2><div class="pb">'+s.paragraphs.map(function(t){return '<p>'+t+'</p>'}).join("")+'</div></div></section>';
+  }else{
+   html+='<section class="band stone"><div class="wrap gal">'+s.items.map(function(m){return '<figure'+(m.wide?' class="wide"':'')+'><img src="'+m.src+'" alt="'+(m.alt||"")+'" style="display:block;width:100%;height:auto;border-radius:4px">'+(m.caption?'<figcaption>'+m.caption+'</figcaption>':'')+'</figure>'}).join("")+'</div></section>';
+  }
+ });
+ html+='<nav class="band light" aria-label="Project navigation"><div class="pn"><a class="tl" href="#projects">All projects</a><a class="next" href="#'+n.id+'"><small>Next project</small><span class="nt">'+n.title+'</span></a></div></nav>';
+ $("#project").innerHTML=html}
 // PAGE SWITCHING: reads the end of the address (#about, #project-1, ...),
 // shows that page, hides the others, highlights the current nav link,
 // updates the browser tab title, and scrolls back to the top
