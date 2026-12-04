@@ -125,6 +125,12 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
 .docimgs{margin:2rem 0}                             /* space above and below each image */
 .docimgs.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}   /* two photos side by side */
 .docimgs img{display:block;width:100%;height:auto;border-radius:4px}
+.docimgs.two img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: #ffffff;
+}
 .docimgs figcaption{margin-top:.6rem;font-size:.875rem;line-height:1.5;opacity:.8}   /* captions: Acumin 400, 14px */
 
 @media(max-width:600px){.docimgs.two{grid-template-columns:1fr}}   /* on phones, side-by-side photos stack */
@@ -260,30 +266,60 @@ var P=[
 
    // ================= NEW: PROCESS =================
    // Big "Process" heading plus a short intro paragraph.
-   {type:"text", heading:"Process", paragraphs:[
-     "Write 1-2 sentences introducing your process here."
-   ]},
+   {type:"text", heading:"Process"},
 
    // ---------- Subsection 1 ----------
    // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
    // Put a comma after every paragraph except the last one.
    {type:"text", subheading:"Research & Creative Direction", paragraphs:[
-     "Write the body text for this subsection here.",
+     "We began by researching Puebla's history, architecture, and existing visual identity. We wanted to understand what made the city unique and how we could translate its cultural traditions into a contemporary Olympic identity.",
      "A second paragraph (optional). Delete this line if you only need one."
    ]},
    // Photos for this subsection. ONE photo: use wide:true (fills the width).
    {type:"images", items:[
-     {src:"images/project-1-research-1.jpg", caption:"Caption.", wide:true}
+     {src:"images/moodboard.png", caption:"Explorations of floral motifs, pictorial marks, decorative typography, and the use of repetition in traditional Mexican design.", wide:true}
+   ]},
+// NEW: a paragraph below the photo (a text block with NO heading or subheading)
+{type:"text", paragraphs:[
+     "We also past Olympic branding, including Tokyo 1964 and 2020,Mexico City 1968, and Rio 2016. We looked at how each host city <b>balanced cultural representation</b> with <b>clear</b>, <b>recognizable</b> graphics for an <b>international audience</b>."
+   ]},
+ // NEW: another photo
+ {type:"images", items:[
+     {src:"images/olympicInspo.png", caption:"Mexico City's geometric typography, Tokyo's minimalist symbolism, and Rio's fluid, colorful forms offered different approaches to Olympic identity design."}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<p>From this research, we established five key characteristics: <b>culture, vibrance, clarity, cohesion, and movement</b>. These helped us define what the identity should communicate. We wanted <b>bold colors</b> and <b>rhythmic patterns</b> that reflected Puebla's culture, paired with simple graphics that could be understood across languages.</p><p>Our tone of voice was intended to be warm, energetic, and welcoming, <b>highlighting the city's craftsmanship</b>, while capturing the excitement of the Olympic Games.</p>"
    ]},
 
    // ---------- Subsection 2 ----------
-   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
-     "Write the body text for this subsection here."
+ {type:"images", items:[
+     {src:"images/logoConcept1.png", caption: "Early sketches exploring organic shapes and radial symmetry."}
    ]},
-   // TWO photos: leave out wide:true and they sit side by side.
+
+   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
+     "We explored several logo directions, experimenting with typography, geometric forms, and floral motifs inspired by Talavera tiles. Arden led the logo development, while Lexie and I contributed ideas and feedback during our iterations."
+   ]},
+
    {type:"images", items:[
-     {src:"images/project-1-logo-1.jpg", caption:"Caption."},
-     {src:"images/project-1-logo-2.jpg", caption:"Caption."}
+     {src:"images/logoConcept2.png", caption:"Progression from individual floral concepts to a unified mark."}
+   ]},
+
+   {type:"text", paragraphs:[
+     "We refined our initial concepts in Adobe Illustrator, ultimately selecting a symmetrical floral emblem that brought together elements from several of our designs."
+   ]},
+
+   {type:"images", className:"typography-grid", items:[
+     {src:"images/typeConcept1.png", caption:"Exploring geometric, decorative, and condensed letterforms."},
+     {src:"images/typeConcept2.png"}
+   ]},
+
+   {type:"text", paragraphs:[
+     "Alongside the logo development, we explored typefaces that reflected Puebla's traditional signage and artistic character while remaining legible and recognizable."
+   ]},
+
+   {type:"text", paragraphs:[
+     "We ultimately selected FilmoType Maxwell and Neue Kabel, pairing expressive display lettering with a cleaner supporting typeface."
    ]},
 
    // ---------- Subsection 3 ----------
