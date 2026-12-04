@@ -109,16 +109,38 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
 /* .prose = two-column text section (heading on the left, paragraphs on the right).
    .gal = image gallery grid. .wide makes an image span the full width */
 .ptitle{font-weight:700;font-size:clamp(2.5rem,5.5vw,4rem)}.lede{margin-top:1rem;font-size:1.125rem;max-width:52ch}
-.phero{max-width:var(--max);margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) var(--g) 0;text-align:center}.phero img{display:inline-block;max-width:100%;height:auto;max-height:80vh;border-radius:var(--r)}.prose{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,4vw,4rem)}.prose h2{font-weight:600;font-size:clamp(1.75rem,3vw,2.25rem)}
+.phero{max-width:var(--max);margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) var(--g) 0;text-align:center}.phero img{display:inline-block;max-width:100%;height:auto;max-height:80vh;border-radius:var(--r)}.prose{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,4vw,4rem)}.prose h2{font-weight:600;font-size:clamp(2rem,3.2vw,2.5rem)}
 .pb{max-width:66ch}.pb p+p{margin-top:1.1rem}
+.prose h3{font-weight:500;font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.2}  /* subheadings */
+.band.subsec{padding-top:0}  /* pulls each subsection up so it sits tight under the heading above it */
+
+/* ---------- Single-column project document ---------- */
+.doc{max-width:720px;margin:0 auto}                 /* the one centered column (width of the text and images) */
+.doc h2{font-weight:600;font-size:clamp(2rem,3.2vw,2.5rem);line-height:1.1;margin:4rem 0 1rem}      /* section headings: Avant Garde 600, 32-40px */
+.doc h3{font-weight:500;font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.2;margin:2.5rem 0 .75rem}  /* subheadings: Avant Garde 500, 24-30px */
+.doc h2:first-child{margin-top:0}
+.doc h2+h3{margin-top:.5rem}                        /* a subheading right under a heading sits close to it */
+.doc p{font-size:1.125rem;line-height:1.7;margin:0 0 1.1rem}   /* body text: Acumin 400, 18px */
+.doc strong{font-weight:500}                        /* bold terms use Acumin Medium */
+.docimgs{margin:2rem 0}                             /* space above and below each image */
+.docimgs.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}   /* two photos side by side */
+.docimgs img{display:block;width:100%;height:auto;border-radius:4px}
+.docimgs figcaption{margin-top:.6rem;font-size:.875rem;line-height:1.5;opacity:.8}   /* captions: Acumin 400, 14px */
+
+@media(max-width:600px){.docimgs.two{grid-template-columns:1fr}}   /* on phones, side-by-side photos stack */
 @media(max-width:760px){.prose{grid-template-columns:1fr}}
 .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,2.5vw,2rem)}.gal .wide{grid-column:1/-1}
 .gal .im{aspect-ratio:3/2;border-radius:var(--r);overflow:hidden}.gal figcaption{margin-top:.6rem;font-size:.875rem;opacity:.8}
 @media(max-width:600px){.gal{grid-template-columns:1fr}}
 .pn{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;max-width:var(--max);margin:0 auto}
-.next{text-align:right;color:inherit;text-decoration:none}.next small{display:block;font-size:.875rem;opacity:.8}
-.nt{font:500 clamp(1.5rem,2.5vw,1.875rem)/1.2 var(--disp);background-position:100% 100%}
-.next:hover .nt,.next:focus-visible .nt{background-size:100% 2px}
+.next{display:block;text-align:left;color:inherit;text-decoration:none}
+.next small{display:block;font:500 .875rem/1.4 var(--body);margin-bottom:.5rem}   /* "Next project" label: small, Acumin 500 */
+.nt{font:500 clamp(1.75rem,3.5vw,2.5rem)/1.15 var(--disp)}   /* next project's title: big, Avant Garde 500 */
+.arrow{display:inline-block;margin-left:.6rem;color:var(--terra);font-size:clamp(1.5rem,3vw,2rem);transition:transform .3s var(--ease)}   /* terracotta arrow */
+.next:hover .arrow{transform:translateX(6px)}   /* arrow nudges right on hover */
+.next:hover .nt,.next:focus-visible .nt{background-size:100% 2px}   /* title underline on hover */
+.band.pnav{padding-top:1.5rem;padding-bottom:1.5rem}   /* makes the next-project band slim: just a little space around the text */
+@media(max-width:600px){.pn{flex-direction:column;align-items:flex-start;gap:1.5rem}}   /* phones: stack the two links */
 /* ============================================================
    7. ABOUT PAGE and CONTACT PAGE
    ============================================================ */
@@ -233,15 +255,83 @@ var P=[
   hero:"images/project-1-hero.png",
   sections:[
    {type:"text", heading:"Overview", paragraphs:[
-     "In spring 2026, I worked with Arden Villanueva and Lexie Christopher to redesign the visual identity for a hypothetical 2028 Summer Olympics in Puebla, Mexico. This was a month-long final project for our Visual Identity and Branding class at CU Boulder's ATLAS Institute. We researched the city's cultural traditions and developed a branding system for both physical and digital applications. I focused on the color palette, repeating patterns, posters, and merchandise, while collaborating with my teammates on the overall identity.",
-     "Second paragraph. Put a project name in italics like <em>Project Name</em>."
+     "In spring 2026, I worked with Arden Villanueva and Lexie Christopher to redesign the visual identity for a hypothetical 2028 Summer Olympics in Puebla, Mexico. This was a month-long final project for our Visual Identity and Branding class at CU Boulder's ATLAS Institute. We researched the city's cultural traditions and developed a branding system for both physical and digital applications. I focused on the color palette, repeating patterns, posters, and merchandise, while collaborating with my teammates on the overall identity."
+   ]},
+
+   // ================= NEW: PROCESS =================
+   // Big "Process" heading plus a short intro paragraph.
+   {type:"text", heading:"Process", paragraphs:[
+     "Write 1-2 sentences introducing your process here."
+   ]},
+
+   // ---------- Subsection 1 ----------
+   // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
+   // Put a comma after every paragraph except the last one.
+   {type:"text", subheading:"Research & Creative Direction", paragraphs:[
+     "Write the body text for this subsection here.",
+     "A second paragraph (optional). Delete this line if you only need one."
+   ]},
+   // Photos for this subsection. ONE photo: use wide:true (fills the width).
+   {type:"images", items:[
+     {src:"images/project-1-research-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ---------- Subsection 2 ----------
+   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   // TWO photos: leave out wide:true and they sit side by side.
+   {type:"images", items:[
+     {src:"images/project-1-logo-1.jpg", caption:"Caption."},
+     {src:"images/project-1-logo-2.jpg", caption:"Caption."}
+   ]},
+
+   // ---------- Subsection 3 ----------
+   {type:"text", subheading:"Color & Typography", paragraphs:[
+     "Write the body text for this subsection here."
    ]},
    {type:"images", items:[
-     {src:"images/project-1-1.jpg", caption:"Caption for this image.", wide:true},
-     {src:"images/project-1-2.jpg", caption:"Caption for this image."},
-     {src:"images/project-1-3.jpg", caption:"Caption for this image."}
+     {src:"images/project-1-color-type-1.jpg", caption:"Caption.", wide:true}
    ]},
-   {type:"text", heading:"Process", paragraphs:["Paragraph about your process."]}
+
+   // ---------- Subsection 4 ----------
+   {type:"text", subheading:"Sport Pictograms and Animation", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-pictograms-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ---------- Subsection 5 ----------
+   {type:"text", subheading:"Pattern Development", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-pattern-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ---------- Subsection 6 ----------
+   {type:"text", subheading:"Mockups and Applications", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-mockups-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ---------- Subsection 7 ----------
+   {type:"text", subheading:"The Result", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-result-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ================= NEW: GOING FORWARD =================
+   // Big heading again ('heading', not 'subheading'). This is the LAST item,
+   // so it has NO comma after the closing }.
+   {type:"text", heading:"Going Forward", paragraphs:[
+     "Write the body text for this section here."
+   ]}
   ]
  },
  {
@@ -280,14 +370,20 @@ $$("[data-cards]").forEach(function(g){var cap=g.dataset.cards==="cap";
 function proj(i){var p=P[i],n=P[(i+1)%P.length];
  var html='<section class="band stone"><div class="wrap"><h1 class="ptitle">'+p.title+'</h1><p class="lede">'+p.lede+'</p></div></section>'
   +'<div class="phero"><img src="'+p.hero+'" alt="'+p.title+' hero image"></div>';
+ // Everything below the hero goes in ONE centered column ('doc').
+ html+='<section class="band light"><div class="doc">';
  p.sections.forEach(function(s){
   if(s.type==="text"){
-   html+='<section class="band light"><div class="wrap prose"><h2>'+s.heading+'</h2><div class="pb">'+s.paragraphs.map(function(t){return '<p>'+t+'</p>'}).join("")+'</div></div></section>';
+   if(s.heading) html+='<h2>'+s.heading+'</h2>';          // big heading (optional)
+   if(s.subheading) html+='<h3>'+s.subheading+'</h3>';    // smaller heading (optional)
+   (s.paragraphs||[]).forEach(function(t){html+='<p>'+t+'</p>'});   // body text (optional)
   }else{
-   html+='<section class="band stone"><div class="wrap gal">'+s.items.map(function(m){return '<figure'+(m.wide?' class="wide"':'')+'><img src="'+m.src+'" alt="'+(m.alt||"")+'" style="display:block;width:100%;height:auto;border-radius:4px">'+(m.caption?'<figcaption>'+m.caption+'</figcaption>':'')+'</figure>'}).join("")+'</div></section>';
+   // images: ONE item = full width of the column, TWO items = side by side
+   html+='<div class="docimgs'+(s.items.length>1?' two':'')+'">'+s.items.map(function(m){return '<figure><img src="'+m.src+'" alt="'+(m.alt||"")+'">'+(m.caption?'<figcaption>'+m.caption+'</figcaption>':'')+'</figure>'}).join("")+'</div>';
   }
  });
- html+='<nav class="band light" aria-label="Project navigation"><div class="pn"><a class="tl" href="#projects">All projects</a><a class="next" href="#'+n.id+'"><small>Next project</small><span class="nt">'+n.title+'</span></a></div></nav>';
+ html+='</div></section>';
+ html+='<nav class="band stone pnav" aria-label="Project navigation"><div class="pn"><a class="next" href="#'+n.id+'"><small>Next project</small><span class="nt">'+n.title+'</span><span class="arrow" aria-hidden="true">&rarr;</span></a><a class="tl" href="#projects">All projects</a></div></nav>';
  $("#project").innerHTML=html}
 // PAGE SWITCHING: reads the end of the address (#about, #project-1, ...),
 // shows that page, hides the others, highlights the current nav link,
