@@ -269,7 +269,7 @@ var P=[
   id:"project-1", title:"Puebla 2028 Redesign", tone:"#CFD5CC",
   desc:"Olympic branding concept for Puebla, Mexico.",
   lede:"A visual identity system for the 2028 Olympics in Puebla, Mexico.",
-  preview:"images/project-1-preview.png",
+  preview:"images/project-1-Preview.png",
   hero:"images/project-1-hero.png",
   sections:[
    {type:"text", heading:"Overview", paragraphs:[
@@ -415,9 +415,8 @@ var P=[
   preview:"images/project-2-preview.png",
   hero:"images/project-2-hero.png",
   sections:[
-   {type:"text", heading:"Overview", paragraphs:["Text for project 2."]},
-   {type:"images", items:[{src:"images/project-2-1.jpg", caption:"Caption.", wide:true}]},
-
+   {type:"text", heading:"Overview", paragraphs:["<p>In the fall of 2025, I took a Print Production course while studying abroad at Mahidol University in Bangkok, Thailand. The assignment was to create a 16-page concept book exploring a word beginning with an assigned letter. I was given W and chose Wish.</p><p>The project required me to demonstrate techniques learned in Adobe Illustrator and Photoshop while allowing complete creative freedom. I worked independently over one month, spending approximately 70 hours on the project.</p>"
+]},
 
       // ================= NEW: PROCESS =================
    // Big "Process" heading plus a short intro paragraph.
@@ -514,7 +513,7 @@ var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){retur
 
 // PROJECT CARDS: builds the clickable preview cards (image + title) on the home and Projects pages
 $$("[data-cards]").forEach(function(g){var cap=g.dataset.cards==="cap";
- g.innerHTML=P.map(function(p){return '<a class="card" href="#'+p.id+'"><div class="cm">'+'<img src="images/'+p.id+'-Preview.png" alt="'+p.title+' preview" style="width:100%;height:100%;object-fit:cover">'+'</div><h3 class="ct"><span>'+p.title+'</span></h3>'+(cap?'<p class="cap">'+p.desc+'</p>':'')+'</a>'}).join("")});
+ g.innerHTML=P.map(function(p){return '<a class="card" href="#'+p.id+'"><div class="cm">'+'<img src="images/'+p.id+'-preview.png" alt="'+p.title+' preview" style="width:100%;height:100%;object-fit:cover">'+'</div><h3 class="ct"><span>'+p.title+'</span></h3>'+(cap?'<p class="cap">'+p.desc+'</p>':'')+'</a>'}).join("")});
 
 // PROJECT PAGE TEMPLATE: builds a full project page (title, hero image, text, galleries, next-project link) for the project you open
 function proj(i){var p=P[i],n=P[(i+1)%P.length];
