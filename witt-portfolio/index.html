@@ -207,7 +207,7 @@ footer{background:var(--nav);color:var(--navt);padding:clamp(2.5rem,5vw,3.5rem) 
 <section class="hero" aria-label="Featured projects" id="hero"></section>
  <!-- Everything inside .stack slides up over the hero as you scroll -->
 <div class="stack">
-  <section class="greet"><h1>Hello, my name is Witt!</h1><p class="sub">Welcome to my portfolio</p><a class="tl" href="#about">Learn more about me here</a></section>
+  <section class="greet"><h1>Hello, my name is Witt!</h1><p class="sub">Welcome to my portfolio</p><a class="tl" href="#about">Learn more about me here!</a></section>
   <section class="feat"><div class="sh"><h2>Projects</h2><a class="tl" href="#projects">See all projects</a></div><div class="grid" data-cards></div></section>
  </div>
 </div>
@@ -275,10 +275,14 @@ var P=[
    {type:"text", heading:"Overview", paragraphs:[
      "In spring 2026, I worked with Arden Villanueva and Lexie Christopher to redesign the visual identity for a hypothetical 2028 Summer Olympics in Puebla, Mexico. This was a month-long final project for our Visual Identity and Branding class at CU Boulder's ATLAS Institute. We researched the city's cultural traditions and developed a branding system for both physical and digital applications. I focused on the color palette, repeating patterns, posters, and merchandise, while collaborating with my teammates on the overall identity."
    ]},
+   {type:"text", heading:"The Problem"},
+   {type:"text", paragraphs:[
+     "<p>Our assignment was to create a visual identity for the 2028 Summer Olympics in a host city of our choosing. The challenge was to represent the host city's culture while designing for an international audience. The identity also needed to be recognizable and adaptable across different applications, including signage, merchandise, websites, and broadcast graphics.</p><p>We chose Puebla, Mexico, because of its rich history of craftsmanship, colorful architecture, and traditional art. We were particularly interested in Talavera tilework and Lotería cards, as well as the iconic branding of the 1968 Mexico City Olympics.</p><p>Over approximately one month, we worked toward a complete branding system that included a logo, typography, color palette, sport pictograms, patterns, animation, mockups, and a final style guide. I spent around 30–40 hours on the project, using primarily Adobe Illustrator and Photoshop.</p>"
+   ]},
 
    // ================= NEW: PROCESS =================
    // Big "Process" heading plus a short intro paragraph.
-   {type:"text", heading:"Process"},
+   {type:"text", heading:"The Process"},
 
    // ---------- Subsection 1 ----------
    // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
@@ -292,7 +296,7 @@ var P=[
    ]},
 // NEW: a paragraph below the photo (a text block with NO heading or subheading)
 {type:"text", paragraphs:[
-     "We also past Olympic branding, including Tokyo 1964 and 2020,Mexico City 1968, and Rio 2016. We looked at how each host city <b>balanced cultural representation</b> with <b>clear</b>, <b>recognizable</b> graphics for an <b>international audience</b>."
+     "We also researched past Olympic branding, including Tokyo 1964 and 2020,Mexico City 1968, and Rio 2016. We looked at how each host city <b>balanced cultural representation</b> with <b>clear</b>, <b>recognizable</b> graphics for an <b>international audience</b>."
    ]},
  // NEW: another photo
  {type:"images", items:[
@@ -408,6 +412,11 @@ var P=[
      "<p>My favorite part of this project was <b>developing the pattern system and seeing how it could be applied to different products</b>. I was especially happy with the poster mockups, where I experimented with bold color combinations and deconstructed patterns to create dynamic compositions that extended beyond the primary logo.</p><p>If I had more time, I would have liked to explore <b>larger environmental applications</b>, such as signage and installations throughout Olympic venues. I also think animating the repeating patterns could have been an interesting extension of the digital identity.</p><p>This project taught me a lot about <b>collaborating on a larger design system</b>. We each had different responsibilities, but regularly shared feedback and made decisions together. Establishing our key characteristics and tone of voice early on helped us stay aligned as we developed different parts of the project.</p><p>I would recommend that anyone working on a similar project spend time researching and <b>establishing a clear creative direction</b> before starting the final designs. It gave us a useful foundation for making decisions throughout the process.</p><p>Special thanks to Arden Villanueva and Lexie Christopher for their collaboration and contributions to the project.</p>"
    ]}]
  },
+
+
+
+
+
  {
   id:"project-2", title:"<em>Wish</em> - Concept Book", tone:"#D3D6CF",
   desc:"A visual exploration of the word wish through experimental graphic design.",
@@ -415,87 +424,146 @@ var P=[
   preview:"images/project-2-preview.png",
   hero:"images/project-2-hero.png",
   sections:[
-   {type:"text", heading:"Overview", paragraphs:["<p>In the fall of 2025, I took a Print Production course while studying abroad at Mahidol University in Bangkok, Thailand. The assignment was to create a 16-page concept book exploring a word beginning with an assigned letter. I was given W and chose Wish.</p><p>The project required me to demonstrate techniques learned in Adobe Illustrator and Photoshop while allowing complete creative freedom. I worked independently over one month, spending approximately 70 hours on the project.</p>"
+   {type:"text", heading:"Overview", paragraphs:["<p>In the <b>fall of 2025</b>, I took a Print Production course while studying abroad at <b>Mahidol University in Bangkok, Thailand</b>. The assignment was to create a 16-page concept book exploring a word beginning with an assigned letter. I was given W and chose Wish.</p><p>The project required me to demonstrate techniques learned in <b>Adobe Illustrator and Photoshop</b> while allowing complete creative freedom. I worked independently over one month, spending approximately 70 hours on the project.</p>"
 ]},
 
       // ================= NEW: PROCESS =================
    // Big "Process" heading plus a short intro paragraph.
-   {type:"text", heading:"Process", paragraphs:[
-     "Write 1-2 sentences introducing your process here."
-   ]},
+   {type:"text", heading:"The Process"},
 
    // ---------- Subsection 1 ----------
    // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
    // Put a comma after every paragraph except the last one.
    {type:"text", subheading:"Research & Creative Direction", paragraphs:[
-     "Write the body text for this subsection here.",
-     "A second paragraph (optional). Delete this line if you only need one."
+     "<p> I began by researching different traditions, symbols, and cultural interpretations of wishing. I developed seven concepts: birthday candles, incense and smoke, shooting stars, wishbones, Pink Floyd's Wish You Were Here, Il Porcellino, and wishing on dandelions and eyelashes.</p>"
    ]},
+   
    // Photos for this subsection. ONE photo: use wide:true (fills the width).
    {type:"images", items:[
-     {src:"images/project-1-research-1.jpg", caption:"Caption.", wide:true}
+     {src:"images/wishInspo.png", caption:"Visual research and inspiration for the seven interpretations of wishing.", wide:true}
    ]},
-
+   {type: "text", paragraphs:[
+      "<p> I gathered visual inspiration from my own photography and primarily through Pinterest. I <b>approached each spread as an individual design experiment</b> rather than establishing a strict visual identity for the entire book.</p>"
+   ]},
    // ---------- Subsection 2 ----------
-   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
-     "Write the body text for this subsection here."
+   {type:"text", subheading:"Image Manipulation & Graphic Experimentation", paragraphs:[
+     "Using a combination of personal and sourced photographs, I experimented with <b>contrast, bitmapping, halftone effects, and distortion filters</b> in Photoshop. I <b>stretched, warped, and distorted images</b> to create more abstract visual elements, then exported them as TIFF files to manipulate their colors in Illustrator."
    ]},
    // TWO photos: leave out wide:true and they sit side by side.
    {type:"images", items:[
-     {src:"images/project-1-logo-1.jpg", caption:"Caption."},
-     {src:"images/project-1-logo-2.jpg", caption:"Caption."}
+     {src:"images/imageManip.png", caption:"Exploration of image manipulation, texture, transparency, and geometric forms throughout the book."}
+   ]},
+
+   {type:"text", paragraphs:[
+   "I used <b>clipping masks, blending modes, and geometric shapes</b> to integrate photography into my compositions. I also experimented with transparency and overlapping shapes to create interesting color interactions, visual depth, and contrast. These techniques helped establish a recurring visual language throughout the book."
    ]},
 
    // ---------- Subsection 3 ----------
-   {type:"text", subheading:"Color & Typography", paragraphs:[
-     "Write the body text for this subsection here."
+   {type:"text", subheading:"Typography and Composition", paragraphs:[
+     "To maintain cohesiveness throughout the book, I used <b>ITC Avant Garde Gothic Pro</b> on every page, establishing a consistent typographic hierarchy through variations in size and weight. This provided a visual foundation while allowing me to experiment with different display typefaces across the seven spreads."
    ]},
+
    {type:"images", items:[
-     {src:"images/project-1-color-type-1.jpg", caption:"Caption.", wide:true}
+     {src:"images/wishType2.png", caption:"Typographic hierarchy using ITC Avant Garde Gothic Pro for titles, subtitles, headings, and body text.", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "Beyond selecting typefaces, I wanted typography to function as both an informational and visual element. I <b>constructed custom letterforms from geometric shapes</b>, particularly in the <em>Blow It Away</em> and <em>Smoke</em> spreads. I also experimented with warp effects, clipping masks, scale, and text on paths to manipulate typography and integrate it with imagery."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishType1.png", caption:"Experimental typography featuring custom letterforms, distorted type, and display typeface selections.", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "These techniques allowed each spread to develop its own visual identity while maintaining a sense of consistency throughout the book."
    ]},
 
    // ---------- Subsection 4 ----------
-   {type:"text", subheading:"Sport Pictograms and Animation", paragraphs:[
-     "Write the body text for this subsection here."
-   ]},
-   {type:"images", items:[
-     {src:"images/project-1-pictograms-1.jpg", caption:"Caption.", wide:true}
+   {type:"text", subheading:"Spread Designs"},
+
+   {type:"text", paragraphs:[
+     "<b>Birthday Candles:</b> Layered photography, bold typography, and contrasting textures."
    ]},
 
-   // ---------- Subsection 5 ----------
-   {type:"text", subheading:"Pattern Development", paragraphs:[
-     "Write the body text for this subsection here."
+   {type:"images", items:[
+     {src:"images/wishSpread1.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Incense and Smoke:</b> Abstract letterforms and organic imagery inspired by spiritual traditions in Thailand."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishSpread2.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Wish Upon a Star:</b> Geometric shapes and curved typography that create movement."
    ]},
    {type:"images", items:[
-     {src:"images/project-1-pattern-1.jpg", caption:"Caption.", wide:true}
+     {src:"images/wishSpread4.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Wishbones:</b> Photographic layering and transparency exploring luck and fate."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishSpread3.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Wish You Were Here:</b> Image-filled typography and editorial layouts inspired by Pink Floyd."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishSpread7.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Il Porcellino:</b> Contrasting colors, halftone textures, and geometric forms."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishSpread6.png", caption:"", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "<b>Dandelions and Eyelashes:</b> Oversized typography and photography connecting two familiar wishing traditions."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/wishSpread5.png", caption:"", wide:true}
+   ]},
+   
+
+
+
+   // ---------- Subsection 5 ----------
+   {type:"text", subheading:"Challenges", paragraphs:[
+     "My biggest technical challenges were <b>maintaining colors and transparency when exporting files</b> and constructing custom letterforms. From a design perspective, finding cohesiveness between seven visually distinct spreads was particularly challenging."
    ]},
 
    // ---------- Subsection 6 ----------
-   {type:"text", subheading:"Mockups and Applications", paragraphs:[
-     "Write the body text for this subsection here."
-   ]},
-   {type:"images", items:[
-     {src:"images/project-1-mockups-1.jpg", caption:"Caption.", wide:true}
+   {type:"text", subheading:"The Result", paragraphs:[
+     "<p>The final result was a <b>16-page concept book</b> that demonstrated my experimentation with typography, image manipulation, and composition. My professor responded positively to the depth of my exploration and creative approach.</p><p>As the only American student in the class, I also enjoyed comparing my work with classmates who had grown up around <b>different cultural and design influences</b>.</p>"
    ]},
 
-   // ---------- Subsection 7 ----------
-   {type:"text", subheading:"The Result", paragraphs:[
-     "Write the body text for this subsection here."
-   ]},
    {type:"images", items:[
-     {src:"images/project-1-result-1.jpg", caption:"Caption.", wide:true}
+     {src:"images/conceptResult.png", caption:"Final book cover and complete spreads.", wide:true}
    ]},
 
    // ================= NEW: GOING FORWARD =================
    // Big heading again ('heading', not 'subheading'). This is the LAST item,
    // so it has NO comma after the closing }.
    {type:"text", heading:"Going Forward", paragraphs:[
-     "Write the body text for this section here."
+     "<p>If I revisited this project, I would explore ways to <b>create greater cohesiveness between the spreads without sacrificing their individuality</b>. I enjoyed the creative freedom and wouldn't change my experimental approach.</p><p>This project significantly developed my skills in Illustrator and Photoshop, and many of the techniques I learned have become part of my regular design process. Studying graphic design in a different cultural environment also gave me a greater appreciation for different visual approaches and design practices.</p>"
    ]}
   ]
  },
  {
-  id:"project-3", title:"Mountain-Inspired Chess Set", tone:"#C9D0C6",
+  id:"project-3", title:"Mountain Chess Set", tone:"#C9D0C6",
   desc:"A laser-cut wooden chess set with a drawer and pieces inspired by mountains.",
   lede:"One sentence about project 3.",
   preview:"images/project-3-preview.png",
