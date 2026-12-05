@@ -11,7 +11,7 @@
    Change a color, font, or size here and it updates everywhere.
    ============================================================ */
 :root{--nav:#292D2B;--navt:#F3F0E7;--bg:#F8F7F3;--sage:#B9C5B8;--stone:#E8E9E4;--text:#252825;--terra:#C4775D;
---disp:"itc-avant-garde-gothic-pro","Avenir Next","Century Gothic",sans-serif;--body:"acumin-pro","Helvetica Neue",Arial,sans-serif;
+--disp:"itc-avant-garde-gothic-pro","Avenir Next","Century Gothic",sans-serif;--body:"acumin-pro","Helvetica Neue",Arial,sans-serif;--serif:"adobe-garamond-pro",Georgia,serif;
 --nh:76px;--max:1200px;--g:clamp(1.25rem,4vw,3rem);--r:4px;--ease:cubic-bezier(.2,.7,.2,1)}
 /* Basic reset: makes sizing predictable and removes default browser spacing */
 *,*::before,*::after{box-sizing:border-box}
@@ -108,7 +108,7 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
    ============================================================ */
 /* .prose = two-column text section (heading on the left, paragraphs on the right).
    .gal = image gallery grid. .wide makes an image span the full width */
-.ptitle{font-weight:700;font-size:clamp(2.5rem,5.5vw,4rem)}.lede{margin-top:1rem;font-size:1.125rem;max-width:52ch}
+.ptitle{font-weight:700;font-size:clamp(2.5rem,5.5vw,4rem)}.lede{margin-top:1rem;font-size:1.125rem;max-width:none;text-wrap:balance}
 .phero{max-width:var(--max);margin:0 auto;padding:clamp(1.5rem,3vw,2.5rem) var(--g) 0;text-align:center}.phero img{display:inline-block;max-width:100%;height:auto;max-height:80vh;border-radius:var(--r)}.prose{display:grid;grid-template-columns:1fr 2fr;gap:clamp(1.5rem,4vw,4rem)}.prose h2{font-weight:600;font-size:clamp(2rem,3.2vw,2.5rem)}
 .pb{max-width:66ch}.pb p+p{margin-top:1.1rem}
 .prose h3{font-weight:500;font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.2}  /* subheadings */
@@ -120,11 +120,15 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
 .doc h3{font-weight:500;font-size:clamp(1.5rem,2.2vw,1.875rem);line-height:1.2;margin:2.5rem 0 .75rem}  /* subheadings: Avant Garde 500, 24-30px */
 .doc h2:first-child{margin-top:0}
 .doc h2+h3{margin-top:.5rem}                        /* a subheading right under a heading sits close to it */
-.doc p{font-size:1.125rem;line-height:1.7;margin:0 0 1.1rem}   /* body text: Acumin 400, 18px */
-.doc strong{font-weight:500}                        /* bold terms use Acumin Medium */
+.doc p{font-family:var(--serif);font-size:1.25rem;line-height:1.6;margin:0 0 1.1rem}   /* body text: Adobe Garamond Pro, 20px */
+.doc strong{font-weight:700}
+.ab p,.ci p,.lede{font-family:var(--serif);font-size:1.25rem;line-height:1.6}   /* About text, Contact text, and the project summary line */.ab p,.ci p,.lede{font-family:var(--serif);font-size:1.25rem;line-height:1.6}   /* About text, Contact text, and the project summary line */                        /* bold terms use Acumin Medium */
 .docimgs{margin:2rem 0}                             /* space above and below each image */
 .docimgs.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}   /* two photos side by side */
-.docimgs img{display:block;width:100%;height:auto;border-radius:4px}
+.docimgs img,.docimgs video{display:block;width:100%;height:auto;border-radius:4px}
+.docvideo{max-width:340px;margin:2rem auto}
+.docvideo video{mix-blend-mode:multiply}
+.docvideo figcaption{text-align:center}
 .docimgs.two img {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -132,6 +136,9 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
     background-color: #ffffff;
 }
 .docimgs figcaption{margin-top:.6rem;font-size:.875rem;line-height:1.5;opacity:.8}   /* captions: Acumin 400, 14px */
+.docimgs.two figure:first-child figcaption {
+    width: calc(200% + 1rem);
+}
 
 @media(max-width:600px){.docimgs.two{grid-template-columns:1fr}}   /* on phones, side-by-side photos stack */
 @media(max-width:760px){.prose{grid-template-columns:1fr}}
@@ -147,6 +154,11 @@ background-image:linear-gradient(to top right,transparent calc(50% - 1px),rgba(3
 .next:hover .nt,.next:focus-visible .nt{background-size:100% 2px}   /* title underline on hover */
 .band.pnav{padding-top:1.5rem;padding-bottom:1.5rem}   /* makes the next-project band slim: just a little space around the text */
 @media(max-width:600px){.pn{flex-direction:column;align-items:flex-start;gap:1.5rem}}   /* phones: stack the two links */
+@media(max-width:600px) {
+    .docimgs.two figure:first-child figcaption {
+        width: 100%;
+    }
+}
 /* ============================================================
    7. ABOUT PAGE and CONTACT PAGE
    ============================================================ */
@@ -272,8 +284,7 @@ var P=[
    // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
    // Put a comma after every paragraph except the last one.
    {type:"text", subheading:"Research & Creative Direction", paragraphs:[
-     "We began by researching Puebla's history, architecture, and existing visual identity. We wanted to understand what made the city unique and how we could translate its cultural traditions into a contemporary Olympic identity.",
-     "A second paragraph (optional). Delete this line if you only need one."
+     "We began by researching Puebla's history, architecture, and existing visual identity. We wanted to understand what made the city unique and how we could translate its cultural traditions into a contemporary Olympic identity."
    ]},
    // Photos for this subsection. ONE photo: use wide:true (fills the width).
    {type:"images", items:[
@@ -293,20 +304,32 @@ var P=[
    ]},
 
    // ---------- Subsection 2 ----------
- {type:"images", items:[
+   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
+     "We explored several logo directions, experimenting with typography, geometric forms, and floral motifs <b>inspired by Talavera tiles</b>. Arden led the logo development, while Lexie and I contributed ideas and feedback during our iterations."
+   ]},
+
+   {type:"images", items:[
      {src:"images/logoConcept1.png", caption: "Early sketches exploring organic shapes and radial symmetry."}
    ]},
 
-   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
-     "We explored several logo directions, experimenting with typography, geometric forms, and floral motifs inspired by Talavera tiles. Arden led the logo development, while Lexie and I contributed ideas and feedback during our iterations."
+   {type:"text", paragraphs:[
+     "We refined our initial concepts in Adobe Illustrator, ultimately selecting a <b>symmetrical floral emblem</b> that brought together <b>elements from several of our designs</b>."
    ]},
 
    {type:"images", items:[
      {src:"images/logoConcept2.png", caption:"Progression from individual floral concepts to a unified mark."}
    ]},
 
+   // ---------- Subsection 3 ----------
+   {type:"text", subheading:"Color & Typography", paragraphs:[
+     "I <b>developed the color palette</b> using Puebla's architecture, ceramics, and traditional artwork as references. We selected <b>dark amethyst purple</b> as the primary color, supported by red, pink, green, yellow, and blue. I wanted the colors to be vibrant without competing with the decorative elements of the logo."
+   ]},
+   {type:"images", items:[
+     {src:"images/colorPalette.png", caption:"Deep amethyst paired with vibrant accent colors to balance visual consistency and energy.", wide:true}
+   ]},
+
    {type:"text", paragraphs:[
-     "We refined our initial concepts in Adobe Illustrator, ultimately selecting a symmetrical floral emblem that brought together elements from several of our designs."
+     "Alongside the color palette, we explored typefaces that reflected <b>Puebla's traditional signage and artistic character</b> while remaining legible and recognizable."
    ]},
 
    {type:"images", className:"typography-grid", items:[
@@ -315,11 +338,113 @@ var P=[
    ]},
 
    {type:"text", paragraphs:[
-     "Alongside the logo development, we explored typefaces that reflected Puebla's traditional signage and artistic character while remaining legible and recognizable."
+     " We ultimately selected <b>FilmoType Maxwell and Neue Kabel</b>, pairing expressive display lettering with a cleaner supporting typeface."
+   ]},
+
+   // ---------- Subsection 4 ----------
+   {type:"text", subheading:"Sport Pictograms and Animation", paragraphs:[
+     "We used <b>traditional Lotería cards</b> as inspiration for our sport pictograms, choosing illustrated sporting objects instead of conventional athlete silhouettes."
+   ]},
+   {type:"images", items:[
+     {src:"images/picto1.png", caption:"Exploring color contrast, geometric forms, and outlines through initial pictogram iterations.", wide:true}
    ]},
 
    {type:"text", paragraphs:[
-     "We ultimately selected FilmoType Maxwell and Neue Kabel, pairing expressive display lettering with a cleaner supporting typeface."
+     "Lexie led this portion, creating pictograms for archery, badminton, fencing, cycling, and football."
+   ]},
+   {type:"images", items:[
+     {src:"images/picto2.png", caption:"Final pictogram system unified through bold backgrounds, consistent linework, and typography.", wide:true}
+   ]},
+   {type:"text", paragraphs:[
+     "Lexie also created an animated version of our primary logo, <b>adding movement to the floral emblem</b> for use in digital applications. The animation was created using vector-based motion graphics, possibly in Adobe After Effects."
+   
+   ]},
+
+   {type:"video", src:"images/LogoAnimation.mp4", caption:"Animated Olympic logo.", loop:true},
+
+   // ---------- Subsection 5 ----------
+   {type:"text", subheading:"Pattern Development", paragraphs:[
+     "My main focus was <b>developing a repeating pattern system</b> from our primary logo. Using Adobe Illustrator, I experimented with different arrangements of floral shapes, Olympic rings, repetition, and spacing, drawing inspiration from traditional Talavera tile patterns."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/pattern1.png", caption:"Initial pattern explorations experimenting with scale, repetition, and geometric arrangements.", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "I experimented with <b>repetition, spacing, and color combinations</b> before settling on a final pattern design. Using our established color palette, I created <b>multicolored and monochromatic variations</b> that could function as decorative backgrounds or standalone graphics across different applications."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/pattern2.png", caption:"Final repeating pattern in monochromatic and multicolored variations using our established color palette.", wide:true}
+   ]},
+
+
+   // ---------- Subsection 6 ----------
+   {type:"text", subheading:"Mockups and Applications", paragraphs:[
+     "We created mockups to test how the identity would translate into <b>physical and digital environments</b>. Using Adobe Illustrator and Photoshop, we worked on tickets, banners, apparel, a website, and other promotional materials."
+   ]},
+
+   {type:"images", items:[
+     {src:"images/mockups.png", caption:"Final applications showcasing the versatility of our visual identity across print, apparel, signage, and digital platforms.", wide:true}
+   ]},
+
+   {type:"text", paragraphs:[
+     "I <b>designed a bandana using the repeating pattern system, along with posters and additional mockups</b>. The bandana allowed the pattern to become the main feature of the product, while the posters gave me an opportunity to experiment with scale, composition, and typography."
+   ]},
+
+   // ---------- Subsection 7 ----------
+   {type:"text", subheading:"The Result", paragraphs:[
+     "<p>We completed a visual identity system for the hypothetical Puebla 2028 Summer Olympics, documented in a <b>16-page style guide</b>. The guide included logo specifications, typography, colors, pictograms, patterns, and application examples.</p><p>Our final designs brought together <b>Talavera-inspired floral graphics, Lotería-style illustrations, and bold colors</b> into a unified Olympic identity.</p>"
+   ]},
+   {type:"images", items:[
+     {src:"images/project-1-hero.png", caption:"Our finalized visual identity system for the 2028 Olmypics in Puebla, Mexico.", wide:true}
+   ]},
+
+   // ================= NEW: GOING FORWARD =================
+   // Big heading again ('heading', not 'subheading'). This is the LAST item,
+   // so it has NO comma after the closing }.
+   {type:"text", heading:"Going Forward", paragraphs:[
+     "<p>My favorite part of this project was <b>developing the pattern system and seeing how it could be applied to different products</b>. I was especially happy with the poster mockups, where I experimented with bold color combinations and deconstructed patterns to create dynamic compositions that extended beyond the primary logo.</p><p>If I had more time, I would have liked to explore <b>larger environmental applications</b>, such as signage and installations throughout Olympic venues. I also think animating the repeating patterns could have been an interesting extension of the digital identity.</p><p>This project taught me a lot about <b>collaborating on a larger design system</b>. We each had different responsibilities, but regularly shared feedback and made decisions together. Establishing our key characteristics and tone of voice early on helped us stay aligned as we developed different parts of the project.</p><p>I would recommend that anyone working on a similar project spend time researching and <b>establishing a clear creative direction</b> before starting the final designs. It gave us a useful foundation for making decisions throughout the process.</p><p>Special thanks to Arden Villanueva and Lexie Christopher for their collaboration and contributions to the project.</p>"
+   ]}]
+ },
+ {
+  id:"project-2", title:"<em>Wish</em> - Concept Book", tone:"#D3D6CF",
+  desc:"A visual exploration of the word wish through experimental graphic design.",
+  lede:"A 16-page exploration of wishing through experimental typography, imagery, and composition.",
+  preview:"images/project-2-preview.png",
+  hero:"images/project-2-hero.png",
+  sections:[
+   {type:"text", heading:"Overview", paragraphs:["Text for project 2."]},
+   {type:"images", items:[{src:"images/project-2-1.jpg", caption:"Caption.", wide:true}]},
+
+
+      // ================= NEW: PROCESS =================
+   // Big "Process" heading plus a short intro paragraph.
+   {type:"text", heading:"Process", paragraphs:[
+     "Write 1-2 sentences introducing your process here."
+   ]},
+
+   // ---------- Subsection 1 ----------
+   // 'subheading' = the smaller heading. Each quoted string below is one paragraph.
+   // Put a comma after every paragraph except the last one.
+   {type:"text", subheading:"Research & Creative Direction", paragraphs:[
+     "Write the body text for this subsection here.",
+     "A second paragraph (optional). Delete this line if you only need one."
+   ]},
+   // Photos for this subsection. ONE photo: use wide:true (fills the width).
+   {type:"images", items:[
+     {src:"images/project-1-research-1.jpg", caption:"Caption.", wide:true}
+   ]},
+
+   // ---------- Subsection 2 ----------
+   {type:"text", subheading:"Logo & Initial Concepts", paragraphs:[
+     "Write the body text for this subsection here."
+   ]},
+   // TWO photos: leave out wide:true and they sit side by side.
+   {type:"images", items:[
+     {src:"images/project-1-logo-1.jpg", caption:"Caption."},
+     {src:"images/project-1-logo-2.jpg", caption:"Caption."}
    ]},
 
    // ---------- Subsection 3 ----------
@@ -371,17 +496,6 @@ var P=[
   ]
  },
  {
-  id:"project-2", title:"<em>Wish</em> - Concept Book", tone:"#D3D6CF",
-  desc:"A visual exploration of the word wish through experimental graphic design.",
-  lede:"One sentence about project 2.",
-  preview:"images/project-2-preview.png",
-  hero:"images/project-2-hero.png",
-  sections:[
-   {type:"text", heading:"Overview", paragraphs:["Text for project 2."]},
-   {type:"images", items:[{src:"images/project-2-1.jpg", caption:"Caption.", wide:true}]}
-  ]
- },
- {
   id:"project-3", title:"Mountain-Inspired Chess Set", tone:"#C9D0C6",
   desc:"A laser-cut wooden chess set with a drawer and pieces inspired by mountains.",
   lede:"One sentence about project 3.",
@@ -413,7 +527,11 @@ function proj(i){var p=P[i],n=P[(i+1)%P.length];
    if(s.heading) html+='<h2>'+s.heading+'</h2>';          // big heading (optional)
    if(s.subheading) html+='<h3>'+s.subheading+'</h3>';    // smaller heading (optional)
    (s.paragraphs||[]).forEach(function(t){html+='<p>'+t+'</p>'});   // body text (optional)
+}else if(s.type==="video"){
+   // video: shows in the same column as the images
+   html+='<div class="docimgs docvideo"><figure><video src="'+s.src+'"'+(s.poster?' poster="'+s.poster+'"':'')+(s.loop?' autoplay muted loop playsinline':' controls playsinline preload="metadata"')+'></video>'+(s.caption?'<figcaption>'+s.caption+'</figcaption>':'')+'</figure></div>';
   }else{
+
    // images: ONE item = full width of the column, TWO items = side by side
    html+='<div class="docimgs'+(s.items.length>1?' two':'')+'">'+s.items.map(function(m){return '<figure><img src="'+m.src+'" alt="'+(m.alt||"")+'">'+(m.caption?'<figcaption>'+m.caption+'</figcaption>':'')+'</figure>'}).join("")+'</div>';
   }
